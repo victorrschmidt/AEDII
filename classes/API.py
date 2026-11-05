@@ -14,7 +14,8 @@ class API:
         request = Request(API.URL, headers=API.HEADERS)
         with urlopen(request) as response:
             if response.status != 200:
-                raise Exception(f"Erro na API. Status: {response.status}")
+                print(f"Erro na requisição da API. Status: {response.status}")
+                exit(1)
             data = json.load(response)
         with open("bodies.json", "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4, ensure_ascii=False)

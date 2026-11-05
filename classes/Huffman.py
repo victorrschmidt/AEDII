@@ -13,11 +13,9 @@ class MiniHashmap:
     def __init__(self):
         self.capacity = 142
         self.table = [None] * self.capacity
-
     # Retorna o número hash para uma chave
     def __hash(self, key: str) -> int:
         return hash(key) % self.capacity
-
     # Retorna a frequência de um caracter
     def get(self, key: str) -> MiniNode:
         chunk = self.__hash(key)
@@ -27,7 +25,6 @@ class MiniHashmap:
                 return node
             node = node.next
         return None
-
     # Insere uma chave no MiniHashmap
     def insert(self, key: str, value: Any) -> None:
         chunk = self.__hash(key)
@@ -41,7 +38,6 @@ class Node:
         self.frequency = frequency
         self.left = left
         self.right = right
-
     # Comparador para ser usado no heap
     def __lt__(self, other: Self) -> bool:
         if self.frequency != other.frequency:

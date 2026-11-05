@@ -1,7 +1,6 @@
 from classes import API, Structs
 
 # Variáveis de ambiente
-
 RETRIEVE_FROM_API = False
 APPLY_HUFFMAN = False
 
