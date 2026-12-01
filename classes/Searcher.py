@@ -7,6 +7,7 @@ class Searcher:
     def __init__(self, expected_key_amount: int):
         self.hashmap = Hashmap(expected_key_amount)
         self.trie = Trie()
+        self.body_list = []
 
     # Limpa o console
     def __clear_console(self) -> None:
@@ -47,10 +48,34 @@ class Searcher:
                 return n
             print("Erro. Digite uma opção válida.")
 
+    # Define um conjunto de corpos cujo potencial é máximo para um determinado orçamento
+    def __knapsack_calc(self, budget: int) -> None:
+        n = len(self.body_list)
+        dp = [0] * (budget + 1)
+        selected = [[False] * (budget + 1) for _ in range(n)]
+        for i in range(n):
+            potential = self.body_list[i].potential
+            for j in range(budget, potential - 1, -1):
+                if dp[j - potential] + potential > dp[j]:
+                    dp[j] = dp[j - potential] + potential
+                    selected[i][j] = True
+        used = []
+        remaining = budget
+        for i in range(n - 1, -1, -1):
+            if selected[i][remaining]:
+                used.append(self.body_list[i])
+                remaining -= self.body_list[i].potential
+        used = sorted([(body.id, body.potential) for body in used], key=lambda body: body[1])
+        print("Sugestão de exploração que maximiza os custos:")
+        for id, potential in used:
+            print(f"-> {id}: +{potential}")
+        print(f"Custo total da viagem: {budget - remaining}")
+
     # Insere um corpo celeste no Searcher
     def insert(self, key: str, value: dict) -> None:
         self.hashmap.insert(key, value)
         self.trie.insert(key)
+        self.body_list.append(self.hashmap.get(key))
 
     # Roda o programa
     def run(self) -> None:
@@ -60,8 +85,9 @@ class Searcher:
             print("2 - Filtrar corpos celestes por prefixo")
             print("3 - Mostrar informações de corpo celeste")
             print("4 - Deletar corpo celeste")
-            print("5 - Sair")
-            option = self.__readint(1, 5)
+            print("5 - Programar exploração de potencial máximo")
+            print("6 - Sair")
+            option = self.__readint(1, 6)
             self.__clear_console()
             match option:
                 case 1:
@@ -77,6 +103,11 @@ class Searcher:
                 case 4:
                     name = input("Digite o nome do corpo celeste: ")
                     self.__delete(name)
+                case 5:
+                    print("Digite o valor do orçamento da missão (entre 1 e 800.000): ", end='')
+                    budget = self.__readint(1, 800_000)
+                    self.__knapsack_calc(budget)
                 case _:
                     break
+            print('-' * 42)
         print("Encerrando o programa...")

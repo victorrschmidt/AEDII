@@ -20,6 +20,7 @@ class Body:
             "Comet": "Cometa",
             "Moon": "Lua"
         }[value["bodyType"]]
+        self.potential = int(max(self.radius / max(self.gravity * self.average_temperature, 1), 1))
 
     # Mostra as informações do corpo celeste
     def debug(self) -> None:
@@ -33,6 +34,7 @@ class Body:
         print(f"Raio médio: {self.radius} km")
         print(f"Temperatura média: {self.average_temperature} kelvin")
         print(f"Tipo de corpo: {self.type}")
+        print(f"Fator de potencial exploratório: {self.potential}")
 
 # Classe que contém uma chave e os campos para serem armazenados no Hashmap
 class Node:
