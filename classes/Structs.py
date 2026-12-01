@@ -6,11 +6,11 @@ import json
 class Structs:
     # Retorna um Searcher com os dados da API
     @staticmethod
-    def searcher() -> Searcher:
+    def searcher(max_node_dist: int) -> Searcher:
         with open("bodies.json", "r", encoding="utf-8") as file:
             data = json.load(file)
             body_count = len(data["bodies"])
-            searcher = Searcher(body_count)
+            searcher = Searcher(body_count, max_node_dist)
             for body in data["bodies"]:
                 if body["id"].lower():
                     searcher.insert(body["id"].lower(), body)

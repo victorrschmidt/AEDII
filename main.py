@@ -3,6 +3,7 @@ from classes import API, Structs
 # Variáveis de ambiente
 RETRIEVE_FROM_API = False
 APPLY_HUFFMAN = False
+MAX_NODE_DIST = 4000
 
 # -----------------------------------------------------------------------------
 
@@ -17,5 +18,5 @@ if APPLY_HUFFMAN:
     huffman.encode()
     print("Finalizado.")
 
-searcher = Structs.searcher()
+searcher = Structs.searcher(MAX_NODE_DIST)
 searcher.run()

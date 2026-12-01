@@ -5,8 +5,9 @@ Victor Rodrigues Schmidt.
 
 ## Resumo
 Este repósitorio tem como objetivo armazenar os arquivos do trabalho de
-Algoritmos e Estruturas de Dados II. O programa extrai dados de corpos celestes
-presentes em uma API, e insere os dados em estruturas de Hashmap e Trie.
+Algoritmos e Estruturas de Dados II. O programa baseia-se em extrair dados de
+corpos celestes presentes em uma API, e partir disso, inserir os dados em
+estruturas de dados denominadas Hashmap e Trie.
 
 ## Atributos para modelagem
 Os atributos relevantes de cada planeta, que são considerados na hora do
@@ -21,11 +22,42 @@ armazenamento são:
 - Raio
 - Temperatura
 - Tipo
+- Potencial exploratório*
+
+*Trata-se de um atributo fictício, cuja definição será especificada mais para
+frente.
 
 ## Estruturas
 As estruturas de Hashmap e Trie possuem operações de inserção, busca e remoção
-de elementos. O algoritmo de Huffman é responsável por compactar as informações
-da API.
+de elementos, além de possuírem em suas estruturas internas um log responsável
+por registrar todas as operações e estatísticas de uso. O programa também conta
+com um módulo que implementa o algoritmo de Huffman, responsável por compactar
+as informações da API em um arquivo de texto.
+
+## Algoritmo de programação dinâmica
+Dentre as funcionalidades do programa, inclui a de calcular o máximo potencial
+exploratório que pode ser acumulado dado um determinado orçamento. Cada corpo
+celeste possui como atributo o potencial exploratório, definido como:
+
+$$P = \frac{R}{G \cdot T}$$
+
+- P: Potencial exploratório
+- R: Raio
+- G: Gravidade
+- T: Temperatura
+
+O algoritmo funciona da seguinte forma: Dado um orçamento X, o programa
+seleciona um conjunto de corpos celestes tal que a soma dos potenciais
+exploratórios de cada corpo é máxima e menor ou igual a X. O algoritmo trata-se
+de um Knapsack 0/1, que utiliza programação dinâmica.
+
+## Funcionalidades
+As funcionalidades presentes no programa são:
+- Exibir todos os nomes dos corpos celestes presentes na memória.
+- Filtrar corpos celestes por nome a partir de um prefixo informado.
+- Exibir todas as informações de um corpo celeste informado.
+- Remover um corpo celeste da memória.
+- Calcular o potencial máximo de exploração dado um orçamento específico.
 
 ## API
 
