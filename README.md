@@ -23,6 +23,7 @@ armazenamento são:
 - Temperatura
 - Tipo
 - Potencial exploratório*
+- Posição*
 
 *Trata-se de um atributo fictício, cuja definição será especificada mais para
 frente.
@@ -51,6 +52,25 @@ seleciona um conjunto de corpos celestes tal que a soma dos potenciais
 exploratórios de cada corpo é máxima e menor ou igual a X. O algoritmo trata-se
 de um Knapsack 0/1, que utiliza programação dinâmica.
 
+## Algoritmos de grafos
+Cada corpo celeste possui uma posição no espaço, com coordenadas X, Y e Z. A
+partir dessa definição, o programa monta um grafo bidirecional onde o peso da
+aresta é a distância euclidiana entre os dois corpos. Para determinar se existe
+uma aresta entre um par de corpos celestes, a distância euclidiana deve ser
+menor ou igual a 4000 (valor padrão, que pode ser alterado).
+
+Obs: Quando um corpo celeste é removido pelo usuário, o grafo é reconfigurado
+para se adequar à ausência do corpo celste removido.
+
+### Algoritmo de Dijkstra
+Uma das funcionalidades é a de calcular a distância (definida, de forma lúdica,
+em anos-luz) entre dois corpos celestes. O cálculo é feito através do algoritmo
+de Dijkstra.
+
+### Algoritmo de Prim
+Outra funcionalidade é a de calcular o peso da menor árvore geradora (Minimum
+Spanning Tree) do grafo. O cálculo é feito através do algoritmo de Prim.
+
 ## Funcionalidades
 As funcionalidades presentes no programa são:
 - Exibir todos os nomes dos corpos celestes presentes na memória.
@@ -58,6 +78,8 @@ As funcionalidades presentes no programa são:
 - Exibir todas as informações de um corpo celeste informado.
 - Remover um corpo celeste da memória.
 - Calcular o potencial máximo de exploração dado um orçamento específico.
+- Calcular o menor caminho entre dois corpos celestes.
+- Exibir o custo total da menor árvore geradora dos corpos celestes.
 
 ## API
 
@@ -155,6 +177,16 @@ para
 ```python
 APPLY_HUFFMAN = True
 ```
+
+### Distância máxima entre nós
+A distância máxima entre dois corpos celestes para que haja uma aresta é
+definida pela variável:
+
+```python
+MAX_NODE_DIST = 4000
+```
+
+seu valor pode ser alterado, para assim obter diferentes configurações de grafo.
 
 #### Executar no Windows
 ```cmd
